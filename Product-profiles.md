@@ -26,6 +26,10 @@ opcua-sim read 'ns=3;s="DB_Line"."Speed"'
 opcua-sim inject plc trip code=12
 ```
 
+![The S7-1500 layout in the browser demo: namespace array, a write and a read with quoted node IDs](https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-siemens.png)
+
+The picture is from the [[Browser demo]], which answers by the same rules.
+
 Their own faults are `trip`, which latches until the `Reset` bit rises, and `plc_stop`, where the program
 stops calculating. Omron's status nodes follow them: `Mode` goes to `PROGRAM`, `ErrorStatus` to `MajorFault`.
 
@@ -49,6 +53,8 @@ opcua-sim read 'ns=4;i=6006' 'ns=4;i=6205'
 opcua-sim call 'ns=4;i=7002' --object 'ns=4;i=5001'
 opcua-sim inject reader read_fail
 ```
+
+![The reader in the browser demo: scanning, last code, good and bad reads](https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-reader.png)
 
 `ScanStart` and `Scan` are missing, because they need the AutoID `ScanSettings` structure. The DI and
 AutoID namespaces exist only as URIs, without their types, and `DeviceStatus` is `Int32` here rather

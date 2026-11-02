@@ -22,7 +22,9 @@ def with_client(url, work, timeout=2):
 ## A Bad value has no number
 
 `read_value()` raises on a Bad status. To see the status, read the whole `DataValue`, and do not carry
-on with the last number as if nothing happened.
+on with the last number as if nothing happened. In the [[Browser demo]], a broken sensor looks like this:
+
+![The pump tripped and the pressure sensor broken: no value, health failure, 3.6 mA, two alarms waiting](https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-faults.png)
 
 ```python
 def test_bad_status_has_no_value(opcua_bench_factory):
@@ -149,6 +151,9 @@ def test_acknowledge(opcua_bench):
 ## After a reconnect: ConditionRefresh
 
 A new subscription hears about new events only. Alarms that are already active come with `ConditionRefresh`.
+The [[Browser demo]] shows the same sequence:
+
+![The terminal: the connection is cut, an alarm is missed, ConditionRefresh brings it back](https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-refresh.png)
 
 ```python
 def test_condition_refresh(opcua_bench):
