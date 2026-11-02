@@ -13,7 +13,7 @@ To test a client, [install opcua-sim](Getting-started).
 
 ## What is on the page
 
-![The demo on a phone in dark mode, with the pump running](https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-phone.png)
+<img src="https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-phone.png" alt="The demo on a phone in dark mode, with the pump running" width="320">
 
 - **Six devices**: a drive, a pressure transmitter, an oven, an energy meter, a PLC with the S7-1500
   layout and a bar code reader with the BCL 300 layout. The first four show their `DeviceHealth`.
