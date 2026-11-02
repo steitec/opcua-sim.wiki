@@ -3,6 +3,11 @@
 `BadSensorFailure`, alarms that arrive as real events and wait for your `Acknowledge`. Develop and
 test SCADA links, HMIs, gateways and data loggers without the plant, also in CI.
 
+[![The browser demo: simulated devices next to a terminal](https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-tour.png)](https://opcua-sim.steitec.net)
+
+**Look at it without installing anything:** <https://opcua-sim.steitec.net> runs the device code in your
+browser, but not the OPC UA wire protocol. See [[Browser demo]].
+
 ## What it is for
 
 - **Testing the unhappy paths.** A value that is `Bad` has no number at all, a frozen one has a

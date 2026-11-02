@@ -1,10 +1,7 @@
-A static page that runs opcua-sim's device code in your browser, without installing anything.
+<https://opcua-sim.steitec.net> is a static page that runs opcua-sim's device code in your browser,
+without installing anything.
 
-> **The page is not online yet.** Until it is, run it yourself from a clone of the repository:
-> `docker build -f web/Dockerfile -t opcua-sim-web . && docker run --rm -p 8080:80 opcua-sim-web`,
-> then open <http://localhost:8080>.
-
-![The demo: simulated devices next to a terminal](https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-tour.png)
+[![The demo: simulated devices next to a terminal](https://raw.githubusercontent.com/wiki/steitec/opcua-sim/images/demo-tour.png)](https://opcua-sim.steitec.net)
 
 ## What runs in the browser, and what does not
 
