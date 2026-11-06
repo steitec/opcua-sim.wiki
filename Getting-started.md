@@ -8,7 +8,7 @@ opcua-sim --version
 ```
 
 ```text
-opcua-sim 0.1.0
+opcua-sim 0.2.0
 ```
 
 ## Run a device

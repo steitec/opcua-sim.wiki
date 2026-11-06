@@ -1,5 +1,5 @@
 What a client should do when a device or server misbehaves, and how to provoke it. Every recipe below is
-a real test against opcua-sim 0.1.0 with asyncua 2.1. They share this helper:
+a real test against opcua-sim 0.2.0 with asyncua 2.1. They share this helper:
 
 ```python
 import asyncio

@@ -60,6 +60,39 @@ jobs:
       - run: pytest
 ```
 
+## As a service container
+
+For a client that is not written in Python, run the Docker image as a service. It serves the
+demo plant (`oven`, `pump`, `tank_pressure`, `meter`) on an endpoint without security and one with
+Basic256Sha256 SignAndEncrypt:
+
+```yaml
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      opcua:
+        image: ghcr.io/steitec/opcua-sim:0.2.0
+        ports:
+          - 4840:4840
+          - 127.0.0.1:4841:4841
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./run-my-system-tests                  # connects to opc.tcp://localhost:4840
+```
+
+A service container cannot get other arguments or files from the checkout, because it starts
+before the first step. Configure it with `env:` instead:
+
+| Variable | Default in the image | |
+|---|---|---|
+| `OPCUA_SIM_ENDPOINT_HOST` | `localhost` | host name in the endpoint URL and the certificate; set it to `opcua` when the job itself runs in a container |
+| `OPCUA_SIM_CERTIFICATE_DIR` | `/certs` | where the server keeps its certificate; new for every container |
+
+Many clients connect to the endpoint URL the server reports, not to the one you configured, so
+publish port 4840 as 4840. Faults go through the control channel on port 4841, with the JSON line
+below or with `pip install opcua-sim` and `opcua-sim inject pump trip`.
+
 ## As a background process
 
 For tests in another language, or a system test against a built application:

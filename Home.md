@@ -37,6 +37,7 @@ format, bench files, every fault, the command line. This wiki adds walkthroughs 
 | | |
 |---|---|
 | Install | `pip install opcua-sim` (Python 3.10+; depends on asyncua and PyYAML) |
+| Docker | `ghcr.io/steitec/opcua-sim`, the demo plant with a plain and an encrypted endpoint |
 | Transport | `opc.tcp://`, default port 4840, control channel on 4841 |
 | Security | None, Sign, SignAndEncrypt (Basic256Sha256), user names, read-only users |
 | Generic devices | `pressure-transmitter`, `temperature-controller`, `drive`, `energy-meter`, `generic-sensor` |
