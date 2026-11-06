@@ -72,7 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       opcua:
-        image: ghcr.io/steitec/opcua-sim:0.2.0
+        image: ghcr.io/steitec/opcua-sim:0.2.1
         ports:
           - 4840:4840
           - 127.0.0.1:4841:4841
@@ -81,8 +81,9 @@ jobs:
       - run: ./run-my-system-tests                  # connects to opc.tcp://localhost:4840
 ```
 
-A service container cannot get other arguments or files from the checkout, because it starts
-before the first step. Configure it with `env:` instead:
+The image has a health check, so the first step only starts once the server answers; no waiting
+loop needed. A service container cannot get other arguments or files from the checkout, because it
+starts before the first step. Configure it with `env:` instead:
 
 | Variable | Default in the image | |
 |---|---|---|
@@ -90,7 +91,9 @@ before the first step. Configure it with `env:` instead:
 | `OPCUA_SIM_CERTIFICATE_DIR` | `/certs` | where the server keeps its certificate; new for every container |
 
 Many clients connect to the endpoint URL the server reports, not to the one you configured, so
-publish port 4840 as 4840. Faults go through the control channel on port 4841, with the JSON line
+publish port 4840 as 4840. Both ways, on the runner and in a container, run after every release in
+[`service-container.yml`](https://github.com/steitec/opcua-sim/blob/main/.github/workflows/service-container.yml).
+Faults go through the control channel on port 4841, with the JSON line
 below or with `pip install opcua-sim` and `opcua-sim inject pump trip`.
 
 ## As a background process
